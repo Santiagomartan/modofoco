@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ModoFoco: organiza tus pendientes y estudia en sesiones breves con un planificador y temporizador Pomodoro." />
+    <meta name="theme-color" content="#111827" />
+    <title>ModoFoco — Organiza, enfócate, avanza</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <header class="site-header">
+      <a class="brand" href="#inicio" aria-label="ModoFoco, ir al inicio">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>ModoFoco</span>
+      </a>
+      <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="siteNav" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="Navegación principal">
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#planificador">Planificador</a>
+        <a href="#temporizador">Temporizador</a>
+        <a class="nav-cta" href="#planificador">Empezar ahora</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="inicio">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span></span> Tu espacio para avanzar</p>
+          <h1>Menos pendientes.<br /><em>Más enfoque.</em></h1>
+          <p class="hero-text">Convierte una lista abrumadora en pasos pequeños, sesiones claras y progreso visible. Sin registros, sin distracciones.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#planificador">Organizar mi día <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#como-funciona">Descubrir el método <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-note">
+            <span class="avatar-stack" aria-hidden="true"><i>✓</i><i>25</i><i>★</i></span>
+            <p><strong>Todo queda en tu dispositivo.</strong><br />Tus tareas se guardan automáticamente.</p>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-label="Vista previa de una sesión de estudio organizada">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="focus-card">
+            <div class="focus-card-top">
+              <span>SESIÓN ACTUAL</span><span class="live-dot">EN FOCO</span>
+            </div>
+            <div class="focus-subject">
+              <span class="subject-icon">∑</span>
+              <div><small>MATEMÁTICAS</small><strong>Repasar ecuaciones</strong></div>
+            </div>
+            <div class="mini-timer"><span>18</span><i>:</i><span>42</span></div>
+            <div class="timer-track"><span></span></div>
+            <div class="focus-footer"><span>Sesión 2 de 4</span><span>70% completado</span></div>
+          </div>
+          <div class="floating-tag tag-one"><b>3</b><span>tareas<br />terminadas</span></div>
+          <div class="floating-tag tag-two"><span>racha</span><b>4 días 🔥</b></div>
+        </div>
+      </section>
+
+      <section class="method section" id="como-funciona">
+        <div class="section-heading reveal">
+          <p class="eyebrow"><span></span> Un método sencillo</p>
+          <h2>De “tengo que hacerlo”<br />a <em>“ya lo hice”.</em></h2>
+          <p>ModoFoco combina tres acciones que reducen la fricción al empezar.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="step-card reveal">
+            <span class="step-number">01</span>
+            <div class="step-icon step-icon-yellow" aria-hidden="true">＋</div>
+            <h3>Captura</h3>
+            <p>Anota cada pendiente, asígnale una categoría, prioridad y fecha.</p>
+          </article>
+          <article class="step-card featured reveal">
+            <span class="step-number">02</span>
+            <div class="step-icon step-icon-coral" aria-hidden="true">◷</div>
+            <h3>Enfócate</h3>
+            <p>Trabaja durante 25 minutos y toma una pausa breve para recuperar energía.</p>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-number">03</span>
+            <div class="step-icon step-icon-blue" aria-hidden="true">↗</div>
+            <h3>Observa</h3>
+            <p>Marca tus avances y deja que la barra de progreso haga visible tu esfuerzo.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="workspace-section section" id="planificador">
+        <div class="workspace-heading reveal">
+          <div>
+            <p class="eyebrow"><span></span> Planificador interactivo</p>
+            <h2>Tu día, en orden.</h2>
+          </div>
+          <p>Agrega un pendiente real. La información se guarda en este navegador mediante almacenamiento local.</p>
+        </div>
+
+        <div class="planner-shell reveal">
+          <aside class="planner-sidebar">
+            <div>
+              <p class="sidebar-label">PROGRESO DE HOY</p>
+              <div class="progress-ring" id="progressRing" style="--progress: 0deg">
+                <span><strong id="progressPercent">0%</strong><small>completado</small></span>
+              </div>
+            </div>
+            <div class="stat-list">
+              <div><span class="stat-dot yellow"></span><p>Pendientes</p><strong id="pendingCount">0</strong></div>
+              <div><span class="stat-dot coral"></span><p>Completadas</p><strong id="completedCount">0</strong></div>
+              <div><span class="stat-dot blue"></span><p>Total</p><strong id="totalCount">0</strong></div>
+            </div>
+            <p class="privacy-note">🔒 Tus datos nunca salen de tu dispositivo.</p>
+          </aside>
+
+          <div class="planner-main">
+            <form class="task-form" id="taskForm">
+              <label class="task-input-wrap">
+                <span class="sr-only">Nueva tarea</span>
+                <input id="taskInput" type="text" maxlength="80" placeholder="¿Qué necesitas completar?" required />
+              </label>
+              <div class="form-options">
+                <label><span>Categoría</span><select id="categoryInput"><option>Estudio</option><option>Personal</option><option>Proyecto</option><option>Salud</option></select></label>
+                <label><span>Prioridad</span><select id="priorityInput"><option value="media">Media</option><option value="alta">Alta</option><option value="baja">Baja</option></select></label>
+                <label><span>Fecha</span><input id="dateInput" type="date" /></label>
+                <button class="add-button" type="submit"><span aria-hidden="true">＋</span> Agregar</button>
+              </div>
+            </form>
+
+            <div class="task-toolbar">
+              <div class="filters" role="group" aria-label="Filtrar tareas">
+                <button class="filter-button active" type="button" data-filter="todas">Todas</button>
+                <button class="filter-button" type="button" data-filter="pendientes">Pendientes</button>
+                <button class="filter-button" type="button" data-filter="completadas">Completadas</button>
+              </div>
+              <button class="clear-button" id="clearCompleted" type="button">Limpiar completadas</button>
+            </div>
+            <div class="task-list" id="taskList" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="timer-section section" id="temporizador">
+        <div class="timer-copy reveal">
+          <p class="eyebrow eyebrow-light"><span></span> Temporizador Pomodoro</p>
+          <h2>Un bloque a la vez.</h2>
+          <p>El método Pomodoro alterna periodos de concentración con descansos breves. Elige un pendiente, elimina distracciones y empieza.</p>
+          <ul class="timer-benefits">
+            <li><span>01</span> Trabaja con una meta específica</li>
+            <li><span>02</span> Descansa antes de agotarte</li>
+            <li><span>03</span> Repite y registra tu avance</li>
+          </ul>
+        </div>
+        <div class="timer-widget reveal">
+          <div class="timer-tabs" role="group" aria-label="Tipo de sesión">
+            <button class="timer-mode active" data-minutes="25" data-mode="Enfoque">Enfoque</button>
+            <button class="timer-mode" data-minutes="5" data-mode="Descanso">Descanso</button>
+          </div>
+          <p class="timer-label" id="timerLabel">TIEMPO DE ENFOQUE</p>
+          <div class="timer-display" id="timerDisplay" aria-live="polite">25:00</div>
+          <div class="timer-controls">
+            <button class="timer-secondary" id="resetTimer" type="button" aria-label="Reiniciar temporizador">↺</button>
+            <button class="timer-primary" id="toggleTimer" type="button">Iniciar</button>
+            <button class="timer-secondary" id="skipTimer" type="button" aria-label="Cambiar de modo">→</button>
+          </div>
+          <p class="session-count"><span id="sessionDots">● ○ ○ ○</span> Sesiones completadas: <strong id="sessionCount">0</strong></p>
+        </div>
+      </section>
+
+      <section class="reflection section">
+        <div class="reflection-card reveal">
+          <p class="eyebrow"><span></span> Pausa consciente</p>
+          <blockquote id="focusQuote">“No necesitas tener más tiempo. Necesitas decidir qué merece tu atención.”</blockquote>
+          <button id="newQuote" class="text-link dark" type="button">Ver otra idea <span aria-hidden="true">↻</span></button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand"><span class="brand-mark" aria-hidden="true"><span></span></span><div><strong>ModoFoco</strong><p>Organiza. Enfócate. Avanza.</p></div></div>
+      <p>Proyecto académico de desarrollo web · HTML, CSS y JavaScript</p>
+      <a href="#inicio">Volver arriba ↑</a>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
